@@ -1,0 +1,76 @@
+use_bpm 130
+use_synth :piano
+
+Piano_cat = "C:/Users/giovanni_dominguez/Downloads/Keyboard Cat shorter.wav"\
+  
+sample Piano_cat
+
+sleep 52
+
+define :low_notes do |n1, n2|
+  4.times do
+    play :bb2
+    play :f3
+    sleep 1
+  end
+  
+  2.times do
+    play :ab2
+    play :eb3
+    sleep 1
+  end
+  
+  # (the changing notes)
+  2.times do
+    play n1
+    play n2
+    sleep 1
+  end
+  
+  8.times do
+    play :eb2
+    play :bb2
+    sleep 1
+  end
+end
+
+live_loop :bass do
+  low_notes :ab2, :eb3   # (n1)
+  low_notes :gb2, :db3   # (n2)
+end
+
+sound = 0.02
+live_loop :drums do
+  sample :bd_haus, amp: sound
+  sleep 1
+  sound = sound + 0.02
+end
+
+sleep 16
+
+live_loop :cords do
+  1.times do
+    play :f5
+    play :db6
+    sleep 4
+  end
+  
+  sleep 0.5
+  play :c6
+  sleep 0.5
+  play :c6
+  sleep 0.5
+  play :bb5
+  sleep 0.5
+  play :c6
+  sleep 1
+  play :bb5
+  sleep 1
+  
+  play :bb5
+  sleep 0.5
+  play :ab5
+  sleep 0.25
+  play :g5, sustain: 2
+  sleep 7.25
+end
